@@ -3,6 +3,8 @@ package com.anik.JPARelationshipsDemoApplication.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -24,6 +26,7 @@ public class Department {
     private String departmentName;
 
     @OneToMany(mappedBy = "department")
+    @JsonManagedReference
     private List<Employee> employees = new ArrayList<>();
 
     public Department() {
