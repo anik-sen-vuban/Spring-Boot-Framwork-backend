@@ -3,6 +3,8 @@ package com.anik.JPARelationshipsDemoApplication.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -23,6 +25,7 @@ public class Course {
 
     private String courseName;
 
+    @JsonBackReference("student-courses")
     @ManyToMany(mappedBy = "courses")
     private List<StudentMtoM> students = new ArrayList<>();
 
