@@ -35,4 +35,10 @@ public class EmployeeService {
     public List<Employee> getAllEmployees(){
         return employeeRepository.findAll();
     }
+
+    public List<Employee> getEmployeeByDepartment(
+        Long deptId
+    ){
+        return employeeRepository.findByDepartmentId(deptId);
+    }
 }

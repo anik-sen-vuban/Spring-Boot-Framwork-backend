@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.anik.JPARelationshipsDemoApplication.model.Employee;
 import com.anik.JPARelationshipsDemoApplication.service.EmployeeService;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/api")
@@ -39,4 +41,14 @@ public class EmployeeController {
     public ResponseEntity<List<Employee>> getAllEmps(){
         return ResponseEntity.ok(employeeService.getAllEmployees());
     }
+
+    @GetMapping("/departments/{deptId}/employees")
+    public ResponseEntity<List<Employee>> getEmpByDept(
+        @PathVariable Long deptId
+    ) {
+        return ResponseEntity
+            .status(HttpStatus.OK)
+            .body(employeeService.getEmployeeByDepartment(deptId));
+    }
+    
 }
